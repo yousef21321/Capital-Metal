@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#09090b"/>
+      <stop offset=".58" stop-color="#1a1a1d"/>
+      <stop offset="1" stop-color="#09090b"/>
+    </linearGradient>
+    <radialGradient id="glow" cx=".85" cy=".12" r=".8">
+      <stop stop-color="#7d1018" stop-opacity=".48"/>
+      <stop offset="1" stop-color="#7d1018" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="metal" x1="0" y1="0" x2=".15" y2="1">
+      <stop stop-color="#fafafa"/>
+      <stop offset=".38" stop-color="#89898d"/>
+      <stop offset=".58" stop-color="#f0f0f1"/>
+      <stop offset="1" stop-color="#77777b"/>
+    </linearGradient>
+    <linearGradient id="red" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#ed1c2a"/>
+      <stop offset="1" stop-color="#a80716"/>
+    </linearGradient>
+    <pattern id="grid" width="58" height="58" patternUnits="userSpaceOnUse">
+      <path d="M58 0H0V58" fill="none" stroke="#fff" stroke-opacity=".035"/>
+    </pattern>
+  </defs>
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <rect width="1200" height="630" fill="url(#glow)"/>
+  <rect width="1200" height="630" fill="url(#grid)"/>
+  <path d="M0 570H1200" stroke="#b5121b" stroke-opacity=".65"/>
+  <path d="M72 74h1056" stroke="#fff" stroke-opacity=".12"/>
+  <text x="78" y="365" fill="url(#metal)" stroke="#555559" stroke-width="2" paint-order="stroke fill"
+        font-family="Arial Black,Impact,sans-serif" font-size="230" font-style="italic" font-weight="900" letter-spacing="-19">CMT</text>
+  <path d="M733 101h345l-59 97H674z" fill="url(#red)"/>
+  <text x="82" y="467" fill="#f5f5f5" font-family="Arial,Helvetica,sans-serif" font-size="53" font-weight="700" letter-spacing="8">CAIRO METAL</text>
+  <text x="84" y="521" fill="#a8a8ac" font-family="Arial,Helvetica,sans-serif" font-size="22" font-weight="500" letter-spacing="6">CMT  •  OFFICIAL BRAND</text>
+  <text x="1120" y="522" text-anchor="end" fill="#c8c8cb" font-family="Arial,Helvetica,sans-serif" font-size="18" letter-spacing="1">cairo-metal.first-link-logistics.com</text>
+</svg>

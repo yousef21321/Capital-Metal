@@ -66,7 +66,7 @@ onBeforeMount(async () => {
     <CIcon icon="cil-menu" />
   </button>
   <a
-    href="https://wa.me/201109055371"
+    href="https://wa.me/201126142061"
     target="_blank"
     rel="noopener noreferrer"
     class="whatsapp-float"
