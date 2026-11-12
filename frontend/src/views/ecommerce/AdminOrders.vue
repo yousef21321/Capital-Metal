@@ -2,6 +2,7 @@
 import { ref, onMounted } from 'vue'
 import api from '@/api'
 import { useToastStore } from '@/stores/toast'
+import OrderInvoice from '@/components/OrderInvoice.vue'
 
 const toast = useToastStore()
 const orders = ref([])
@@ -11,6 +12,9 @@ const detailVisible = ref(false)
 const statusUpdating = ref(null)
 const exporting = ref(false)
 const applyLoading = ref(false)
+const invoiceVisible = ref(false)
+const invoiceRef = ref(null)
+const invoiceLoading = ref(false)
 
 const search = ref('')
 const dateFrom = ref('')
@@ -109,9 +113,37 @@ async function exportExcel() {
   }
 }
 
-function openDetail(order) {
+async function openDetail(order) {
   detailOrder.value = order
   detailVisible.value = true
+  invoiceLoading.value = true
+  try {
+    const { data } = await api.get(`/api/orders/${order.id}`)
+    detailOrder.value = data
+  } catch (e) {
+    toast.error('Failed to load full order details.')
+  } finally {
+    invoiceLoading.value = false
+  }
+}
+
+function openInvoice() {
+  invoiceVisible.value = true
+}
+
+async function exportInvoice(type) {
+  if (!invoiceRef.value) return
+  if (type === 'print') invoiceRef.value.printInvoice()
+  if (type === 'pdf') await invoiceRef.value.downloadPdf()
+  if (type === 'png') await invoiceRef.value.downloadPng()
+  if (type === 'whatsapp') {
+    try {
+      const shared = await invoiceRef.value.sharePdf()
+      if (!shared) toast.info('تم تنزيل الفاتورة. شارك ملف PDF على واتساب وأضف العميل ورقمي فريق المتابعة إلى المجموعة.')
+    } catch (e) {
+      if (e.name !== 'AbortError') toast.error('تعذرت مشاركة الفاتورة. يمكنك تنزيل PDF ومشاركته يدويًا.')
+    }
+  }
 }
 
 async function remove(order) {
@@ -336,6 +368,20 @@ onMounted(fetchOrders)
             {{ detailOrder.guest_governorate }}
           </p>
         </div>
+        <div class="d-flex flex-wrap gap-2 mt-4">
+          <CButton color="primary" :disabled="invoiceLoading" @click="openInvoice">
+            <CIcon icon="cil-magnifying-glass" class="me-1" /> Preview Invoice
+          </CButton>
+          <CButton color="secondary" :disabled="invoiceLoading" @click="openInvoice(); $nextTick(() => exportInvoice('print'))">
+            <CIcon icon="cil-print" class="me-1" /> Print Invoice
+          </CButton>
+          <CButton color="danger" :disabled="invoiceLoading" @click="openInvoice(); $nextTick(() => exportInvoice('pdf'))">
+            <CIcon icon="cil-cloud-download" class="me-1" /> Download PDF
+          </CButton>
+          <CButton color="success" :disabled="invoiceLoading" @click="openInvoice(); $nextTick(() => exportInvoice('png'))">
+            <CIcon icon="cil-image" class="me-1" /> Download PNG
+          </CButton>
+        </div>
       </CModalBody>
       <CModalFooter>
         <CButton color="danger" :disabled="!detailOrder" @click="remove(detailOrder)">
@@ -343,6 +389,20 @@ onMounted(fetchOrders)
         </CButton>
         <CButton color="secondary" @click="detailVisible = false">Close</CButton>
       </CModalFooter>
+    </CModal>
+
+    <CModal :visible="invoiceVisible" size="xl" scrollable @close="invoiceVisible = false">
+      <CModalHeader><CModalTitle>Invoice #{{ detailOrder?.order_number }}</CModalTitle></CModalHeader>
+      <CModalBody class="invoice-preview-body">
+        <div class="invoice-toolbar d-flex flex-wrap justify-content-end gap-2 mb-3">
+          <CButton color="success" size="sm" :disabled="invoiceRef?.busy" @click="exportInvoice('whatsapp')"><CIcon icon="cil-chat-bubble" class="me-1" />متابعة في جروب الواتساب</CButton>
+          <CButton color="secondary" size="sm" @click="exportInvoice('print')"><CIcon icon="cil-print" class="me-1" />Print</CButton>
+          <CButton color="danger" size="sm" :disabled="invoiceRef?.busy" @click="exportInvoice('pdf')"><CIcon icon="cil-cloud-download" class="me-1" />PDF</CButton>
+          <CButton color="success" size="sm" :disabled="invoiceRef?.busy" @click="exportInvoice('png')"><CIcon icon="cil-image" class="me-1" />PNG</CButton>
+        </div>
+        <p class="small text-body-secondary text-end">أنشئ المجموعة في واتساب وأضف العميل والرقمين 01018025973 و01131109666، ثم اختر المجموعة عند مشاركة ملف الفاتورة.</p>
+        <OrderInvoice v-if="detailOrder" ref="invoiceRef" :order="detailOrder" />
+      </CModalBody>
     </CModal>
   </div>
 </template>

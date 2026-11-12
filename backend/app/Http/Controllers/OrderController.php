@@ -280,7 +280,7 @@ class OrderController extends Controller
     {
         $order = Order::with([
             'items.product.images', 'items.variant.images', 'payments.paymentMethod',
-            'refunds', 'user', 'affiliate',
+            'refunds', 'user', 'affiliate', 'address',
         ])->findOrFail($id);
 
         $userId = $this->resolveUser($request);
