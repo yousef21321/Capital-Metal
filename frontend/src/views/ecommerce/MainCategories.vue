@@ -112,8 +112,8 @@ onMounted(fetchCategories)
   display: inline-flex;
   padding: 1.2rem;
   border-radius: 20px;
-  background: rgba(181, 18, 27, 0.06);
-  color: var(--cui-primary, #B5121B);
+  background: rgba(232, 137, 0, 0.06);
+  color: var(--cui-primary, #E88900);
 }
 
 .categories-grid {
@@ -178,11 +178,11 @@ onMounted(fetchCategories)
   display: flex;
   align-items: center;
   justify-content: center;
-  background: linear-gradient(135deg, rgba(181, 18, 27, 0.04), rgba(115, 119, 127, 0.04));
+  background: linear-gradient(135deg, rgba(232, 137, 0, 0.04), rgba(115, 119, 127, 0.04));
 }
 
 .fallback-icon {
-  color: var(--cui-primary, #B5121B);
+  color: var(--cui-primary, #E88900);
   opacity: 0.3;
 }
 
@@ -228,7 +228,7 @@ onMounted(fetchCategories)
 }
 
 .category-card:hover .category-name {
-  color: var(--cui-primary, #B5121B);
+  color: var(--cui-primary, #E88900);
 }
 
 .category-desc {
@@ -256,7 +256,7 @@ onMounted(fetchCategories)
 
 .category-card:hover .category-arrow {
   opacity: 1;
-  color: var(--cui-primary, #B5121B);
+  color: var(--cui-primary, #E88900);
   transform: translateX(3px);
 }
 

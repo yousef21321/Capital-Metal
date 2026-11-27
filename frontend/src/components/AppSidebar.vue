@@ -1,17 +1,11 @@
 <script setup>
-import { computed } from 'vue'
 import { RouterLink } from 'vue-router'
 
 import { AppSidebarNav } from '@/components/AppSidebarNav.js'
 import { useSidebarStore } from '@/stores/sidebar.js'
-import { useThemeStore } from '@/stores/theme.js'
-import logoLight from '@/assets/images/cairo-metal-logo-light.svg'
-import logoDark from '@/assets/images/cairo-metal-logo-dark.svg'
 
 const sidebar = useSidebarStore()
-const themeStore = useThemeStore()
-const colorMode = computed(() => themeStore.theme)
-const logoSrc = computed(() => colorMode.value === 'dark' ? logoDark : logoLight)
+const logoSrc = '/og-image-New.png'
 </script>
 
 <template>
@@ -27,10 +21,10 @@ const logoSrc = computed(() => colorMode.value === 'dark' ? logoDark : logoLight
       <RouterLink custom to="/" v-slot="{ href, navigate }">
         <CSidebarBrand v-bind="$attrs" as="a" :href="href" @click="navigate" class="text-decoration-none">
           <span class="sidebar-brand-full d-flex align-items-center gap-2">
-            <img :src="logoSrc" alt="Cairo-Metal" class="sidebar-logo" width="85" height="47" />
+            <img :src="logoSrc" alt="Sahl Space — Furniture & More" class="sidebar-logo" width="188" height="101" />
           </span>
           <span class="sidebar-brand-narrow">
-            <img :src="logoSrc" alt="Cairo-Metal" class="sidebar-logo-narrow" width="46" height="24" />
+            <img src="/ICON.png" alt="Sahl Space" class="sidebar-logo-narrow" width="36" height="36" />
           </span>
         </CSidebarBrand>
       </RouterLink>

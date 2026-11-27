@@ -7,12 +7,12 @@ self.addEventListener('push', (event) => {
     payload = { body: event.data?.text() || '' }
   }
 
-  const title = payload.title || 'Cairo-Metal'
+  const title = payload.title || 'Sahl Space'
   const options = {
-    body: payload.body || 'لديك إشعار جديد من Cairo-Metal',
-    icon: '/apple-icon-144x144.png',
-    badge: '/apple-icon-144x144.png',
-    tag: payload.tag || 'cairo-metal-update',
+    body: payload.body || 'لديك إشعار جديد من Sahl Space',
+    icon: '/ICON.png',
+    badge: '/ICON.png',
+    tag: payload.tag || 'sahl-space-update',
     renotify: true,
     data: { url: payload.url || '/' },
   }

@@ -3,7 +3,7 @@ import { computed, ref } from 'vue'
 import html2canvas from 'html2canvas'
 import { jsPDF } from 'jspdf'
 import { imageUrl } from '@/utils/image'
-import logo from '@/assets/images/cairo-metal-logo-light.svg'
+const logo = '/og-image-New.png'
 
 const props = defineProps({ order: { type: Object, required: true } })
 const paper = ref(null)
@@ -118,8 +118,7 @@ defineExpose({ downloadPdf, downloadPng, sharePdf, printInvoice, busy })
   <div ref="paper" class="invoice-paper" dir="rtl" lang="ar">
     <header class="invoice-header">
       <div class="company">
-        <img :src="logo" alt="Cairo Metal Trade" class="company-logo" />
-        <div><h1>Cairo Metal Trade</h1><p>تجارة المعادن</p></div>
+        <img :src="logo" alt="Sahl Space — Furniture & More" class="company-logo" />
       </div>
       <div class="title-block">
         <h2>أمر بيع</h2>
@@ -154,18 +153,18 @@ defineExpose({ downloadPdf, downloadPng, sharePdf, printInvoice, busy })
       <div class="footer-notes"><div><span>إجمالي الكمية</span><b>{{ amount(totalQuantity) }}</b></div><div><span>التسليم</span><b>{{ order.delivery_date || order.delivery_note || '—' }}</b></div><div v-if="order.notes"><span>ملاحظات</span><b>{{ order.notes }}</b></div></div>
       <div class="grand-total"><span>الإجمالي الكلي</span><strong>{{ amount(order.total_amount) }} {{ order.currency }}</strong></div>
     </footer>
-    <div class="invoice-signature">Cairo Metal Trade</div>
+    <div class="invoice-signature">Sahl Space</div>
   </div>
 </template>
 
 <style>
 .invoice-paper{box-sizing:border-box;width:100%;max-width:794px;min-height:1123px;margin:auto;padding:42px 40px;background:#fff;color:#171717;font-family:Tahoma,Arial,sans-serif;font-size:13px;line-height:1.55;direction:rtl}
 .invoice-header{display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid #333;padding-bottom:18px;margin-bottom:20px}
-.company{display:flex;align-items:center;gap:14px}.company-logo{width:126px;height:auto;object-fit:contain}.company h1{font-size:20px;margin:0;font-weight:800;direction:ltr}.company p{margin:2px 0 0;color:#666;font-size:14px}
+.company{display:flex;align-items:center;gap:14px}.company-logo{width:178px;height:auto;object-fit:contain;border-radius:10px;padding:4px;background:#101012;box-shadow:0 4px 12px rgba(0,0,0,.14)}.company h1{font-size:20px;margin:0;font-weight:800;direction:ltr}.company p{margin:2px 0 0;color:#666;font-size:14px}
 .title-block{text-align:left;line-height:1.8}.title-block h2{font-size:25px;margin:0 0 3px;font-weight:800}.title-block div{font-size:12px}
 .customer-info{display:grid;grid-template-columns:1fr 1.7fr 1fr;gap:12px;border:1px solid #555;padding:12px;margin-bottom:18px}.customer-info div{display:flex;flex-direction:column;gap:3px}.customer-info span,.footer-notes span{color:#555;font-size:11px}.customer-info strong{font-size:12px;overflow-wrap:anywhere}
 .items-table{width:100%;border-collapse:collapse;table-layout:fixed}.items-table th,.items-table td{border:1px solid #4b4b4b;text-align:center;padding:8px 5px;vertical-align:middle}.items-table thead{display:table-header-group}.items-table th{height:43px;background:#d9d9d9;font-size:12px;font-weight:700}.items-table tbody tr{break-inside:avoid;page-break-inside:avoid;height:82px}.col-image{width:17%}.col-name{width:27%}.col-color{width:14%}.col-qty{width:14%}.col-price{width:14%}.col-total{width:14%}.product-image img{width:64px;height:60px;object-fit:contain;margin:auto}.product-name strong,.product-name small{display:block}.product-name small{font-size:10px;color:#555;margin-top:3px}.items-table td small{font-size:9px}.empty{height:70px}
 .invoice-footer{display:flex;justify-content:space-between;align-items:stretch;margin-top:18px;gap:20px}.footer-notes{flex:1;border:1px solid #555;padding:10px 12px;display:flex;flex-direction:column;gap:7px}.footer-notes div{display:flex;gap:14px;align-items:baseline}.footer-notes b{font-size:12px;font-weight:600}.grand-total{min-width:210px;border:1px solid #444;background:#ffe96b;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:10px}.grand-total span{font-size:12px}.grand-total strong{font-size:18px;margin-top:3px}.invoice-signature{text-align:center;color:#777;font-size:11px;margin-top:30px}
 @page{size:A4 portrait;margin:8mm}@media print{body *{visibility:hidden!important}.invoice-paper,.invoice-paper *{visibility:visible!important}.invoice-paper{position:absolute!important;top:0;right:0;width:194mm;max-width:none;min-height:0;margin:0;padding:5mm;box-shadow:none}.invoice-paper .items-table thead{display:table-header-group}.invoice-paper tr{break-inside:avoid;page-break-inside:avoid}}
-@media(max-width:700px){.invoice-paper{min-height:0;padding:20px 14px;font-size:11px}.invoice-header{gap:8px}.company-logo{width:82px}.company h1{font-size:15px}.title-block h2{font-size:20px}.customer-info{grid-template-columns:1fr 1fr}.items-table th,.items-table td{padding:5px 2px;font-size:10px}.col-image{width:15%}.col-name{width:24%}.col-color{width:13%}.col-qty{width:16%}.col-price,.col-total{width:16%}.product-image img{width:44px;height:44px}.invoice-footer{flex-direction:column}.grand-total{min-width:0}}
+@media(max-width:700px){.invoice-paper{min-height:0;padding:20px 14px;font-size:11px}.invoice-header{gap:8px}.company-logo{width:130px}.company h1{font-size:15px}.title-block h2{font-size:20px}.customer-info{grid-template-columns:1fr 1fr}.items-table th,.items-table td{padding:5px 2px;font-size:10px}.col-image{width:15%}.col-name{width:24%}.col-color{width:13%}.col-qty{width:16%}.col-price,.col-total{width:16%}.product-image img{width:44px;height:44px}.invoice-footer{flex-direction:column}.grand-total{min-width:0}}
 </style>

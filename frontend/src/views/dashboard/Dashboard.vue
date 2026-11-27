@@ -37,7 +37,7 @@ const roleConfig = {
   user: {
     color: 'primary',
     icon: 'cil-user',
-    gradient: 'linear-gradient(135deg, #B5121B, #7a0d00)',
+    gradient: 'linear-gradient(135deg, #E88900, #7a0d00)',
   },
   tester: {
     color: 'warning',

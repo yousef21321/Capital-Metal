@@ -1,15 +1,10 @@
 <script setup>
-import { computed, ref, onMounted } from 'vue'
+import { ref, onMounted } from 'vue'
 import { useRouter, useRoute, RouterLink } from 'vue-router'
-import { useThemeStore } from '@/stores/theme.js'
 import { useAuthStore } from '@/stores/auth'
-import logoLight from '@/assets/images/cairo-metal-logo-light.svg'
-import logoDark from '@/assets/images/cairo-metal-logo-dark.svg'
 
 const authStore = useAuthStore()
-const themeStore = useThemeStore()
-const colorMode = computed(() => themeStore.theme)
-const logoSrc = computed(() => colorMode.value === 'dark' ? logoDark : logoLight)
+const logoSrc = '/og-image-New.png'
 const router = useRouter()
 const route = useRoute()
 
@@ -89,9 +84,8 @@ async function handleLogin() {
               <CCol md="5" class="auth-brand-panel d-none d-md-flex flex-column align-items-center justify-content-center">
                 <div class="auth-brand-content">
                   <RouterLink to="/">
-                    <img :src="logoSrc" alt="Cairo-Metal" class="auth-logo mb-3" width="97" height="48" />
+                    <img :src="logoSrc" alt="Sahl Space — Furniture & More" class="auth-logo mb-3" width="190" height="102" />
                   </RouterLink>
-                  <h3 class="auth-brand-title">Cairo-Metal</h3>
                   <p class="auth-brand-desc">{{ $t('register.platform_desc') }}</p>
                   <div class="auth-brand-divider"></div>
                   <p class="auth-brand-question">{{ $t('login.no_account') }}</p>
@@ -104,7 +98,7 @@ async function handleLogin() {
                 <CCardBody class="auth-form-body p-4 p-lg-5">
                   <div class="text-center d-md-none mb-4">
                     <RouterLink to="/">
-                      <img :src="logoSrc" alt="Cairo-Metal" class="auth-logo-sm mb-2" width="73" height="36" />
+                      <img :src="logoSrc" alt="Sahl Space — Furniture & More" class="auth-logo-sm mb-2" width="150" height="81" />
                     </RouterLink>
                   </div>
                   <div class="auth-form-header">
@@ -184,7 +178,7 @@ async function handleLogin() {
 }
 .auth-bg-shapes .shape-1 {
   width: 400px; height: 400px;
-  background: var(--cui-primary, #B5121B);
+  background: var(--cui-primary, #E88900);
   top: -120px; right: -80px;
   animation-delay: 0s;
 }
@@ -226,35 +220,38 @@ async function handleLogin() {
   content: '';
   position: absolute;
   inset: 0;
-  background: radial-gradient(ellipse at 30% 20%, rgba(181, 18, 27, 0.04) 0%, transparent 60%);
+  background: radial-gradient(ellipse at 30% 20%, rgba(232, 137, 0, 0.04) 0%, transparent 60%);
 }
 .auth-brand-panel::after {
   content: '';
   position: absolute;
   top: 0; left: 0; right: 0;
   height: 1px;
-  background: linear-gradient(90deg, transparent, rgba(181, 18, 27, 0.1), transparent);
+  background: linear-gradient(90deg, transparent, rgba(232, 137, 0, 0.1), transparent);
 }
 
 .auth-brand-content {
   text-align: center;
-  color: #B5121B;
+  color: #E88900;
   position: relative;
   z-index: 1;
   animation: fade-up 0.6s ease-out 0.15s both;
 }
 
 .auth-logo {
-  height: 48px;
-  width: auto;
-  filter: drop-shadow(0 2px 8px rgba(181, 18, 27, 0.15));
+  width: min(190px, 100%);
+  height: auto;
+  border-radius: 12px;
+  padding: 4px;
+  background: #101012;
+  box-shadow: 0 12px 30px rgba(24, 24, 27, 0.22), 0 0 0 1px rgba(232, 137, 0, 0.22);
 }
 
 .auth-brand-title {
   font-weight: 800;
   font-size: 1.5rem;
   margin-bottom: 0.4rem;
-  color: #B5121B;
+  color: #E88900;
 }
 
 .auth-brand-desc {
@@ -268,7 +265,7 @@ async function handleLogin() {
 .auth-brand-divider {
   width: 60px;
   height: 2px;
-  background: rgba(181, 18, 27, 0.2);
+  background: rgba(232, 137, 0, 0.2);
   border-radius: 2px;
   margin: 0 auto 1rem;
 }
@@ -285,16 +282,16 @@ async function handleLogin() {
   font-weight: 600;
   font-size: 0.85rem;
   padding: 0.4rem 1.6rem;
-  border: 2px solid #B5121B;
-  color: #B5121B;
+  border: 2px solid #E88900;
+  color: #E88900;
   transition: all 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
   background: transparent;
 }
 .auth-brand-btn:hover {
-  background: #B5121B;
+  background: #E88900;
   color: #fff;
   transform: translateY(-2px);
-  box-shadow: 0 4px 16px rgba(181, 18, 27, 0.25);
+  box-shadow: 0 4px 16px rgba(232, 137, 0, 0.25);
 }
 
 .auth-form-body {
@@ -304,12 +301,16 @@ async function handleLogin() {
 }
 
 .auth-logo-sm {
-  height: 36px;
-  width: auto;
+  width: min(150px, 100%);
+  height: auto;
+  border-radius: 10px;
+  padding: 3px;
+  background: #101012;
+  box-shadow: 0 6px 18px rgba(24, 24, 27, 0.18);
 }
 
 .auth-form-title {
-  background: linear-gradient(135deg, #9CA3AF, #EF4444);
+  background: linear-gradient(135deg, #9CA3AF, #FFAA00);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
@@ -357,12 +358,12 @@ async function handleLogin() {
   font-weight: 600;
   padding: 0.65rem 1rem;
   transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
-  box-shadow: 0 4px 20px rgba(181, 18, 27, 0.25);
+  box-shadow: 0 4px 20px rgba(232, 137, 0, 0.25);
   border: none;
 }
 .auth-submit-btn:hover {
   transform: translateY(-2px);
-  box-shadow: 0 8px 30px rgba(181, 18, 27, 0.4);
+  box-shadow: 0 8px 30px rgba(232, 137, 0, 0.4);
 }
 .auth-submit-btn:active {
   transform: translateY(0);
@@ -375,7 +376,7 @@ async function handleLogin() {
   transition: all 0.2s ease;
 }
 .auth-link:hover {
-  color: #EF4444;
+  color: #FFAA00;
   text-decoration: underline;
 }
 
